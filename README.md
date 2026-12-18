@@ -10,11 +10,14 @@ Claude Code / Claude Cowork에서 쓰는 **공개 스킬 모음**입니다. 직�
 | [**dev-evidence-gate**](skills/dev-evidence-gate) | 코드 작업의 완료 판정을 증거로 강제 | 앱·사이트·스크립트를 만들거나 고칠 때 |
 | [**app-launch-pipeline**](skills/app-launch-pipeline) | 앱 아이디어를 구글 플레이 출시까지 5단계로 | 안드로이드 앱을 처음부터 만들어 스토어에 올릴 때 |
 | [**blank-worksheet-maker**](skills/blank-worksheet-maker) | 교재·정리 노트로 빈칸 학습지와 정답지를 만들고 다시 풀어 점검 | 시험·자격증 대비 암기용 빈칸이 필요할 때 |
+| [**edit-quick**](skills/edit-quick) | 이미 쓴 5,000자 이내 원고를 보강·최소 수정·논리·흐름 중 한 모드로만 손질 | 블로그·보고서 초안을 "조금만" 고치고 싶을 때 |
 
 앞의 두 스킬은 짝입니다. 하나는 **읽는 사람이 받는 결과물**을, 다른 하나는 **동작해야 하는 결과물**을 책임집니다.
 `app-launch-pipeline`은 그 둘을 실제 프로젝트 하나에 적용한 사례에 가깝습니다 — 앱을 만들어 출시하는 전 과정에 게이트를 심어 둔 것이라, 앞의 두 스킬을 함께 깔면 검수·완료 판정이 자동으로 물립니다.
 
 `blank-worksheet-maker`는 개발과 무관한 학습용 스킬입니다. 혼자 설치해도 됩니다.
+
+`edit-quick`도 개발과 무관한 글쓰기 스킬입니다. 혼자 설치해도 됩니다.
 
 **모든 스킬은 서로 독립적입니다.** 필요한 것만 골라 깔아도 각각 온전히 동작합니다. `app-launch-pipeline`은 나머지 둘이 없을 때 쓸 인라인 체크리스트를 자체 §11에 들고 있습니다.
 
@@ -51,6 +54,7 @@ ln -s "$(pwd)/skills/work-harness" ~/.claude/skills/work-harness
 ln -s "$(pwd)/skills/dev-evidence-gate" ~/.claude/skills/dev-evidence-gate
 ln -s "$(pwd)/skills/app-launch-pipeline" ~/.claude/skills/app-launch-pipeline
 ln -s "$(pwd)/skills/blank-worksheet-maker" ~/.claude/skills/blank-worksheet-maker
+ln -s "$(pwd)/skills/edit-quick" ~/.claude/skills/edit-quick
 ```
 
 전부 필요하지 않으면 **원하는 줄만 실행**하면 됩니다. 서로 의존하지 않습니다.
@@ -71,6 +75,7 @@ zip -r work-harness.skill work-harness
 zip -r dev-evidence-gate.skill dev-evidence-gate
 zip -r app-launch-pipeline.skill app-launch-pipeline
 zip -r blank-worksheet-maker.skill blank-worksheet-maker
+zip -r edit-quick.skill edit-quick
 ```
 
 만들어진 `.skill` 파일을 **Cowork > Customize > Skills**에서 업로드합니다.
@@ -101,6 +106,12 @@ zip -r blank-worksheet-maker.skill blank-worksheet-maker
 - "이 정리 노트로 빈칸 학습지 만들어줘" (텍스트를 붙여 넣거나 PDF·사진을 올립니다)
 - "교과서 원문 그대로 두고 빈칸만 뚫어줘. 정답지는 따로"
 - "형광펜 친 곳 위주로 빈칸 20개"
+
+**edit-quick**
+- "이 글 오탈자만 봐줘. 문장은 건드리지 말고" (M2 최소 수정)
+- "이 문단 살 좀 붙여줘" (M1 보강)
+- "논리 점검해줘. 근거보다 큰 주장 있으면 표시해줘" (M3 논리 완성)
+- "단락 사이가 뚝뚝 끊겨. 이어지게만 해줘" (M4 흐름·연결)
 
 ### 직접 만든 스킬에서 상속하기
 
@@ -147,6 +158,14 @@ zip -r blank-worksheet-maker.skill blank-worksheet-maker
 - **빈칸 고르기 규칙 10개** — 숫자·예시 나열·긴 서술구는 뚫지 않고, 병렬로 붙은 말은 하나만, 같은 구절이면 고유명사 먼저. 정답이 둘 나오거나 단서가 없는 자리를 처음부터 피합니다.
 - **정답지 숨기고 다시 풀기** — 출력 전에 학습지만 보고 다시 풀어 정답 복수·추측 불가·노출·조사 오류를 잡습니다.
 - **예시**(`examples/광합성`) — 정리 노트 원문, 처음 만든 학습지, 다시 풀기 점검 결과(빈칸 12개 중 3개 수정), 고친 학습지·정답지.
+
+### edit-quick
+
+- **모드 하나만** — 보강·최소 수정·논리 완성·흐름 연결 중 하나를 정하고 그 범위 안에서만 고칩니다. 모드를 말하지 않으면 원고를 진단해 하나를 추천합니다.
+- **작가 것은 건드리지 않음** — 결론·관점·어미(~다체/~습니다체)는 그대로 두고, 원고에 없는 사례·숫자·인용은 만들지 않습니다.
+- **근거 범위 점검(M3)** — "참여가 늘었다"는 근거로 "성과가 좋아졌다"고 쓴 문장처럼 근거보다 큰 주장을 찾아 좁히거나, 필요한 자료를 표로 남깁니다.
+- **고친 곳이 보이게** — 추가는 굵게, 삭제는 취소선, 교체는 화살표. 끝에 모드별 작업 기록이 붙습니다.
+- **분량 가드레일** — 5,000자가 넘으면 멈추고 나눠서 하자고 안내합니다.
 
 ---
 
