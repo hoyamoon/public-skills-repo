@@ -11,6 +11,7 @@ Claude Code / Claude Cowork에서 쓰는 **공개 스킬 모음**입니다. 직�
 | [**app-launch-pipeline**](skills/app-launch-pipeline) | 앱 아이디어를 구글 플레이 출시까지 5단계로 | 안드로이드 앱을 처음부터 만들어 스토어에 올릴 때 |
 | [**blank-worksheet-maker**](skills/blank-worksheet-maker) | 교재·정리 노트로 빈칸 학습지와 정답지를 만들고 다시 풀어 점검 | 시험·자격증 대비 암기용 빈칸이 필요할 때 |
 | [**edit-quick**](skills/edit-quick) | 이미 쓴 5,000자 이내 원고를 보강·최소 수정·논리·흐름 중 한 모드로만 손질 | 블로그·보고서 초안을 "조금만" 고치고 싶을 때 |
+| [**ops-manual-builder**](skills/ops-manual-builder) | 이미 하고 있는 업무를 읽는 사람별 운영 매뉴얼로 문서화. 문서가 없으면 질문 6개로 말을 받아 적는다 | 인수인계·신입 안내·"이 일 어떻게 해요?"에 답할 문서가 필요할 때 |
 
 앞의 두 스킬은 짝입니다. 하나는 **읽는 사람이 받는 결과물**을, 다른 하나는 **동작해야 하는 결과물**을 책임집니다.
 `app-launch-pipeline`은 그 둘을 실제 프로젝트 하나에 적용한 사례에 가깝습니다 — 앱을 만들어 출시하는 전 과정에 게이트를 심어 둔 것이라, 앞의 두 스킬을 함께 깔면 검수·완료 판정이 자동으로 물립니다.
@@ -18,6 +19,8 @@ Claude Code / Claude Cowork에서 쓰는 **공개 스킬 모음**입니다. 직�
 `blank-worksheet-maker`는 개발과 무관한 학습용 스킬입니다. 혼자 설치해도 됩니다.
 
 `edit-quick`도 개발과 무관한 글쓰기 스킬입니다. 혼자 설치해도 됩니다.
+
+`ops-manual-builder`도 개발과 무관한 문서화 스킬입니다. 혼자 설치해도 됩니다.
 
 **모든 스킬은 서로 독립적입니다.** 필요한 것만 골라 깔아도 각각 온전히 동작합니다. `app-launch-pipeline`은 나머지 둘이 없을 때 쓸 인라인 체크리스트를 자체 §11에 들고 있습니다.
 
@@ -55,6 +58,7 @@ ln -s "$(pwd)/skills/dev-evidence-gate" ~/.claude/skills/dev-evidence-gate
 ln -s "$(pwd)/skills/app-launch-pipeline" ~/.claude/skills/app-launch-pipeline
 ln -s "$(pwd)/skills/blank-worksheet-maker" ~/.claude/skills/blank-worksheet-maker
 ln -s "$(pwd)/skills/edit-quick" ~/.claude/skills/edit-quick
+ln -s "$(pwd)/skills/ops-manual-builder" ~/.claude/skills/ops-manual-builder
 ```
 
 전부 필요하지 않으면 **원하는 줄만 실행**하면 됩니다. 서로 의존하지 않습니다.
@@ -76,6 +80,7 @@ zip -r dev-evidence-gate.skill dev-evidence-gate
 zip -r app-launch-pipeline.skill app-launch-pipeline
 zip -r blank-worksheet-maker.skill blank-worksheet-maker
 zip -r edit-quick.skill edit-quick
+zip -r ops-manual-builder.skill ops-manual-builder
 ```
 
 만들어진 `.skill` 파일을 **Cowork > Customize > Skills**에서 업로드합니다.
@@ -112,6 +117,12 @@ zip -r edit-quick.skill edit-quick
 - "이 문단 살 좀 붙여줘" (M1 보강)
 - "논리 점검해줘. 근거보다 큰 주장 있으면 표시해줘" (M3 논리 완성)
 - "단락 사이가 뚝뚝 끊겨. 이어지게만 해줘" (M4 흐름·연결)
+
+**ops-manual-builder**
+- "우리 가게 주문·배송 업무를 신입용 매뉴얼로 만들어줘. 문서는 없어, 내가 말로 설명할게" (인터뷰 모드)
+- "이 문서들로 실무자용 업무 매뉴얼 만들어줘" (받은 문서 재사용)
+- "인수인계 문서 만들어줘. 막힐 때 보는 표도 붙여줘"
+- "이 매뉴얼을 한 장 요약으로 줄여줘"
 
 ### 직접 만든 스킬에서 상속하기
 
@@ -166,6 +177,14 @@ zip -r edit-quick.skill edit-quick
 - **근거 범위 점검(M3)** — "참여가 늘었다"는 근거로 "성과가 좋아졌다"고 쓴 문장처럼 근거보다 큰 주장을 찾아 좁히거나, 필요한 자료를 표로 남깁니다.
 - **고친 곳이 보이게** — 추가는 굵게, 삭제는 취소선, 교체는 화살표. 끝에 모드별 작업 기록이 붙습니다.
 - **분량 가드레일** — 5,000자가 넘으면 멈추고 나눠서 하자고 안내합니다.
+
+### ops-manual-builder
+
+- **질문 6개** — 문서가 없으면 시작과 끝, 단계, 갈림길, 막히는 곳, 헷갈리는 것, 해 본 사람만 아는 것을 묻고 그 답으로 씁니다.
+- **읽는 사람별 구성** — 신입·외주는 첫 주 안내와 자세한 절차서, 실무자는 절차서와 한 장 요약, 관리자는 예외와 넘기는 경로를 먼저 받습니다.
+- **산출물 5종** — 차례, 업무 절차서, 막힐 때 보는 표, 첫 주 안내, 한 장 요약.
+- **지어내지 않음** — 듣지 않은 절차·숫자·담당자는 `[확인 필요]`로 남기고, 끝에 확인 필요 목록을 붙입니다. 말로만 들은 부분에는 '구두 기반 — 현장 검증 필요'를 표시합니다.
+- **받은 문서는 그대로** — 이미 문서로 준 항목은 다시 쓰지 않고, 출처를 나눠 표시합니다.
 
 ---
 
