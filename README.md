@@ -12,6 +12,7 @@ Claude Code / Claude Cowork에서 쓰는 **공개 스킬 모음**입니다. 직�
 | [**blank-worksheet-maker**](skills/blank-worksheet-maker) | 교재·정리 노트로 빈칸 학습지와 정답지를 만들고 다시 풀어 점검 | 시험·자격증 대비 암기용 빈칸이 필요할 때 |
 | [**edit-quick**](skills/edit-quick) | 이미 쓴 5,000자 이내 원고를 보강·최소 수정·논리·흐름 중 한 모드로만 손질 | 블로그·보고서 초안을 "조금만" 고치고 싶을 때 |
 | [**ops-manual-builder**](skills/ops-manual-builder) | 이미 하고 있는 업무를 읽는 사람별 운영 매뉴얼로 문서화. 문서가 없으면 질문 6개로 말을 받아 적는다 | 인수인계·신입 안내·"이 일 어떻게 해요?"에 답할 문서가 필요할 때 |
+| [**email-writing**](skills/email-writing) | 내 말투를 카드 한 장에 적어 두고 업무 메일 초안을 쓴다. 모르는 날짜·금액은 빈칸으로 남긴다 | 자료 송부·문의·보고·회신·거절 메일을 쓸 때 |
 
 앞의 두 스킬은 짝입니다. 하나는 **읽는 사람이 받는 결과물**을, 다른 하나는 **동작해야 하는 결과물**을 책임집니다.
 `app-launch-pipeline`은 그 둘을 실제 프로젝트 하나에 적용한 사례에 가깝습니다 — 앱을 만들어 출시하는 전 과정에 게이트를 심어 둔 것이라, 앞의 두 스킬을 함께 깔면 검수·완료 판정이 자동으로 물립니다.
@@ -21,6 +22,8 @@ Claude Code / Claude Cowork에서 쓰는 **공개 스킬 모음**입니다. 직�
 `edit-quick`도 개발과 무관한 글쓰기 스킬입니다. 혼자 설치해도 됩니다.
 
 `ops-manual-builder`도 개발과 무관한 문서화 스킬입니다. 혼자 설치해도 됩니다.
+
+`email-writing`도 개발과 무관한 글쓰기 스킬입니다. 혼자 설치해도 됩니다.
 
 **모든 스킬은 서로 독립적입니다.** 필요한 것만 골라 깔아도 각각 온전히 동작합니다. `app-launch-pipeline`은 나머지 둘이 없을 때 쓸 인라인 체크리스트를 자체 §11에 들고 있습니다.
 
@@ -59,6 +62,7 @@ ln -s "$(pwd)/skills/app-launch-pipeline" ~/.claude/skills/app-launch-pipeline
 ln -s "$(pwd)/skills/blank-worksheet-maker" ~/.claude/skills/blank-worksheet-maker
 ln -s "$(pwd)/skills/edit-quick" ~/.claude/skills/edit-quick
 ln -s "$(pwd)/skills/ops-manual-builder" ~/.claude/skills/ops-manual-builder
+ln -s "$(pwd)/skills/email-writing" ~/.claude/skills/email-writing
 ```
 
 전부 필요하지 않으면 **원하는 줄만 실행**하면 됩니다. 서로 의존하지 않습니다.
@@ -81,6 +85,7 @@ zip -r app-launch-pipeline.skill app-launch-pipeline
 zip -r blank-worksheet-maker.skill blank-worksheet-maker
 zip -r edit-quick.skill edit-quick
 zip -r ops-manual-builder.skill ops-manual-builder
+zip -r email-writing.skill email-writing
 ```
 
 만들어진 `.skill` 파일을 **Cowork > Customize > Skills**에서 업로드합니다.
@@ -123,6 +128,12 @@ zip -r ops-manual-builder.skill ops-manual-builder
 - "이 문서들로 실무자용 업무 매뉴얼 만들어줘" (받은 문서 재사용)
 - "인수인계 문서 만들어줘. 막힐 때 보는 표도 붙여줘"
 - "이 매뉴얼을 한 장 요약으로 줄여줘"
+
+**email-writing**
+- "내가 보낸 메일 3통이야. 내 메일 카드 만들어줘" (처음 한 번)
+- "○○ 과장님께 견적서 보내는 메일 써줘"
+- "이 메일에 회신 써줘. 일정은 다음 주로 미뤄야 해"
+- "이 제안 정중하게 거절하는 메일 써줘"
 
 ### 직접 만든 스킬에서 상속하기
 
@@ -185,6 +196,14 @@ zip -r ops-manual-builder.skill ops-manual-builder
 - **산출물 5종** — 차례, 업무 절차서, 막힐 때 보는 표, 첫 주 안내, 한 장 요약.
 - **지어내지 않음** — 듣지 않은 절차·숫자·담당자는 `[확인 필요]`로 남기고, 끝에 확인 필요 목록을 붙입니다. 말로만 들은 부분에는 '구두 기반 — 현장 검증 필요'를 표시합니다.
 - **받은 문서는 그대로** — 이미 문서로 준 항목은 다시 쓰지 않고, 출처를 나눠 표시합니다.
+
+### email-writing
+
+- **내 메일 카드** — 이름·첫머리·말끝·맺음을 적는 칸. 보낸 메일 3~5통을 붙여 주면 되풀이된 표현만 골라 대신 채웁니다.
+- **상황별 틀 6가지** — 자료 송부, 문의·요청, 보고, 회신, 일정 변경·지연, 거절.
+- **지어내지 않음** — 듣지 않은 날짜·금액·이름·약속은 `[확인 필요]`로 남깁니다.
+- **보내기 전 점검** — 받는 사람, 첨부, 서명 겹침을 확인하는 목록이 붙습니다.
+- **발송은 직접** — 초안까지만 만듭니다.
 
 ---
 
